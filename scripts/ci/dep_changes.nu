@@ -77,6 +77,8 @@ export def classify [before: list, after: list]: nothing -> record {
         # twice at different versions is compared version by version.
         let gone = (sorted_versions ($b | where {|v| $v not-in $a }))
         let came = (sorted_versions ($a | where {|v| $v not-in $b }))
+        let top_before = (sorted_versions $b | last | default "0")
+        let top_after = (sorted_versions $a | last | default "0")
         let pairs = ([($gone | length) ($came | length)] | math min)
         for i in 0..<$pairs {
             let from = ($gone | get $i)
@@ -84,7 +86,9 @@ export def classify [before: list, after: list]: nothing -> record {
             let row = { name: $name, from: $from, to: $to }
             if (cmp_version $to $from) > 0 {
                 $upgraded = ($upgraded | append $row)
-            } else {
+            } else if (cmp_version $top_after $top_before) < 0 {
+                # Only a real downgrade when the package's HIGHEST version went down; with
+                # several copies installed the pairing of gone/came versions is arbitrary.
                 $downgraded = ($downgraded | append $row)
             }
         }

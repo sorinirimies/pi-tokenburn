@@ -22,11 +22,12 @@
     "check": "nu scripts/ci/quality_gate.nu"
   },
   "overrides": {
-    "undici": "8.12.3",
-    "minimatch": "11.0.3"
+    "undici": "8.14.0",
+    "minimatch": "11.0.10",
+    "cross-spawn": "7.1.2"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.6.0",
+    "@earendil-works/pi-coding-agent": "^1.7.0",
     "@types/bun": "^1.4.5",
     "typescript": "^7.0.2"
   }

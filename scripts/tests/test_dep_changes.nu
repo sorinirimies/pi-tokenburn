@@ -71,6 +71,18 @@ def "test dep_changes: duplicate versions of one package are compared pairwise" 
     assert (should_act $c)
 }
 
+def "test dep_changes: a reshuffled duplicate is no downgrade when the highest version rose" [] {
+    let c = (classify (pkgs "x 3.1.0\nx 3.2.0") (pkgs "x 3.0.5\nx 3.3.0"))
+    assert (($c.downgraded | length) == 0)
+    assert (should_act $c)
+}
+
+def "test dep_changes: highest version going down is a downgrade" [] {
+    let c = (classify (pkgs "x 3.2.0") (pkgs "x 3.1.0"))
+    assert equal ($c.downgraded | length) 1
+    assert (not (should_act $c))
+}
+
 def "test dep_changes: empty inputs are fine" [] {
     let c = (classify [] [])
     assert (not (should_act $c))
