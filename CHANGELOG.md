@@ -3,6 +3,16 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.8.6](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.6) — 2026-12-03
+
+
+### 🐛 Fixes
+
+- **ci:** Override @stablelib/ed25519 to 2.1.1 for security audit ([`12e7c48`](https://github.com/sorinirimies/pi-tokenburn/commit/12e7c48a3f2d4b05dbb76083cef549c61547131c))
+
+### 🧹 Chores
+
+- Nightly dev-tooling lockfile update 2026-12-02 (not released) ([`495188e`](https://github.com/sorinirimies/pi-tokenburn/commit/495188eb76fc94a3dfd83867233d8125d391937e))
 ## [0.8.5](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.5) — 2026-12-02
 
 
