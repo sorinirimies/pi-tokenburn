@@ -1,5 +1,5 @@
 /** Aggregation of parsed turns into period totals and time series. */
-import { DIET_LOG, DISPATCHER_LOG, loadPluginLog, pluginLogPath, SQUEEZE_LOG } from "./plugin-logs.ts";
+import { DIET_LOG, JUNIOR_LOG, loadPluginLog, pluginLogPath, SQUEEZE_LOG } from "./plugin-logs.ts";
 import { loadAll, type Turn } from "./parser.ts";
 import { cacheValue, hasFilter, selectTurns, type UsageOptions } from "./select.ts";
 import { bucketLabel, bucketStart, type Unit } from "./time.ts";
@@ -22,9 +22,9 @@ const emptyStats = (): PeriodStats => ({
 	squeezeTokens: 0,
 	squeezeOutputs: 0,
 	squeezeUsd: 0,
-	dispatchTokens: 0,
-	dispatchCalls: 0,
-	dispatchUsd: 0,
+	juniorTokens: 0,
+	juniorCalls: 0,
+	juniorUsd: 0,
 });
 
 export const HOUR_MS = 3_600_000;
@@ -105,7 +105,7 @@ export async function collectUsage(
 			[report.today, startOfDay],
 			[report.hour, startOfHour],
 		];
-		const [diet, squeeze, dispatch] = await Promise.all([loadPluginLog(pluginLogPath(DIET_LOG, logDir)), loadPluginLog(pluginLogPath(SQUEEZE_LOG, logDir)), loadPluginLog(pluginLogPath(DISPATCHER_LOG, logDir))]);
+		const [diet, squeeze, dispatch] = await Promise.all([loadPluginLog(pluginLogPath(DIET_LOG, logDir)), loadPluginLog(pluginLogPath(SQUEEZE_LOG, logDir)), loadPluginLog(pluginLogPath(JUNIOR_LOG, logDir))]);
 		for (const [p, start] of windows) {
 			for (const r of diet) {
 				if (r.ts < start) continue;
@@ -119,14 +119,14 @@ export async function collectUsage(
 			}
 			for (const r of dispatch) {
 				if (r.ts < start) continue;
-				p.dispatchTokens += r.tokens;
-				p.dispatchCalls++;
+				p.juniorTokens += r.tokens;
+				p.juniorCalls++;
 			}
 			// Priced at the window's own prices: elided context would mostly have been cache reads,
 			// squeezed bash output and delegated reads would have been fresh input.
 			p.dietUsd = p.cacheReadPriced > 0 ? (p.dietTokens * p.cacheActual) / p.cacheReadPriced : 0;
 			p.squeezeUsd = p.cacheReadPriced > 0 ? (p.squeezeTokens * p.cacheBase) / p.cacheReadPriced : 0;
-			p.dispatchUsd = p.cacheReadPriced > 0 ? (p.dispatchTokens * p.cacheBase) / p.cacheReadPriced : 0;
+			p.juniorUsd = p.cacheReadPriced > 0 ? (p.juniorTokens * p.cacheBase) / p.cacheReadPriced : 0;
 		}
 	}
 

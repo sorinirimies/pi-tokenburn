@@ -4,7 +4,7 @@
  *
  * - pi-context-diet: `context-diet-savings.jsonl`, one line per request it trimmed;
  * - pi-squeeze: `squeeze-savings.jsonl`, one line per bash output it shortened;
- * - pi-dispatcher: `dispatcher-savings.jsonl`, one line per delegation to a cheaper worker model.
+ * - pi-junior: `junior-savings.jsonl`, one line per delegation to a cheaper worker model.
  *
  * A missing or unreadable file means "no savings"; lines that do not parse are skipped.
  */
@@ -14,7 +14,7 @@ import { getConfigDir } from "./config.ts";
 
 export const DIET_LOG = "context-diet-savings.jsonl";
 export const SQUEEZE_LOG = "squeeze-savings.jsonl";
-export const DISPATCHER_LOG = "dispatcher-savings.jsonl";
+export const JUNIOR_LOG = "junior-savings.jsonl";
 
 export interface LogRecord {
 	ts: number;

@@ -30,10 +30,10 @@ export interface PeriodStats {
 	squeezeTokens: number;
 	squeezeOutputs: number;
 	squeezeUsd: number;
-	/** pi-dispatcher: tokens kept out of the main context by delegating to a worker, the delegations, and what they would have cost as input (before the worker's own cost). */
-	dispatchTokens: number;
-	dispatchCalls: number;
-	dispatchUsd: number;
+	/** pi-junior: tokens kept out of the main context by delegating to a worker, the delegations, and what they would have cost as input (before the worker's own cost). */
+	juniorTokens: number;
+	juniorCalls: number;
+	juniorUsd: number;
 }
 
 export interface TokenBurnReport {

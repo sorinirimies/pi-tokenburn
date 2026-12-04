@@ -33,8 +33,8 @@ export function renderReport(input: {
 		...(report.total.squeezeTokens > 0
 			? [`pi squeeze: ~${formatNum(report.total.squeezeTokens)} tokens cut from ${report.total.squeezeOutputs} bash outputs${report.total.squeezeUsd > 0 ? ` · saved ~${formatCost(report.total.squeezeUsd)}` : ""}`]
 			: []),
-		...(report.total.dispatchTokens > 0
-			? [`pi dispatcher: ~${formatNum(report.total.dispatchTokens)} tokens kept out of context by ${report.total.dispatchCalls} delegations${report.total.dispatchUsd > 0 ? ` · saved ~${formatCost(report.total.dispatchUsd)} (before worker cost)` : ""}`]
+		...(report.total.juniorTokens > 0
+			? [`pi junior: ~${formatNum(report.total.juniorTokens)} tokens kept out of context by ${report.total.juniorCalls} delegations${report.total.juniorUsd > 0 ? ` · saved ~${formatCost(report.total.juniorUsd)} (before worker cost)` : ""}`]
 			: []),
 		...forecastLines(report, config, now),
 	];
