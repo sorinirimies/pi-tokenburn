@@ -3,7 +3,8 @@
  * (`{"ts":"2026-01-02T09:15:00.000Z","tokens":18400,...}`). Only `ts` and `tokens` are read.
  *
  * - pi-context-diet: `context-diet-savings.jsonl`, one line per request it trimmed;
- * - pi-squeeze: `squeeze-savings.jsonl`, one line per bash output it shortened.
+ * - pi-squeeze: `squeeze-savings.jsonl`, one line per bash output it shortened;
+ * - pi-dispatcher: `dispatcher-savings.jsonl`, one line per delegation to a cheaper worker model.
  *
  * A missing or unreadable file means "no savings"; lines that do not parse are skipped.
  */
@@ -13,6 +14,7 @@ import { getConfigDir } from "./config.ts";
 
 export const DIET_LOG = "context-diet-savings.jsonl";
 export const SQUEEZE_LOG = "squeeze-savings.jsonl";
+export const DISPATCHER_LOG = "dispatcher-savings.jsonl";
 
 export interface LogRecord {
 	ts: number;

@@ -20,8 +20,8 @@ export function windowRate(stat: PeriodStats, w: Window, firstTs: number | undef
 	return { tokensPerHour: stat.tokens / hours, costPerHour: stat.cost / hours };
 }
 
-/** Estimated dollars saved in a window: cache reads, plus what pi-context-diet and pi-squeeze kept out. */
-export const statSavings = (s: PeriodStats): number => Math.max(0, s.cacheBase - s.cacheActual) + s.dietUsd + s.squeezeUsd;
+/** Estimated dollars saved in a window: cache reads, plus what pi-context-diet, pi-squeeze and pi-dispatcher kept out. */
+export const statSavings = (s: PeriodStats): number => Math.max(0, s.cacheBase - s.cacheActual) + s.dietUsd + s.squeezeUsd + s.dispatchUsd;
 
 /** Status-line extras for the window, in order: burn rate, cache hit ratio, cache savings (each only when enabled and meaningful). */
 export function statusExtras(report: TokenBurnReport, cfg: TokenBurnConfig, now: number): string[] {
