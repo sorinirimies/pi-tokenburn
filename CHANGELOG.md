@@ -3,6 +3,12 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.8.8](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.8) — 2026-12-04
+
+
+### ♻️ Refactor
+
+- Follow the rename of pi-dispatcher to pi-junior ([`c937b43`](https://github.com/sorinirimies/pi-tokenburn/commit/c937b43462f4a08beee93f41e160e02ca9f6cfec))
 ## [0.8.7](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.7) — 2026-12-04
 
 
