@@ -3,6 +3,22 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.8.7](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.7) — 2026-12-04
+
+
+### ✨ Features
+
+- Count pi-dispatcher savings in the status line and report ([`5ce67f2`](https://github.com/sorinirimies/pi-tokenburn/commit/5ce67f2bc25e625cfa9f1223cd394b07eb4e17ed))
+
+### 🔧 Build & CI
+
+- Add gitea-microlab remote to justfile and remotes script ([`748daed`](https://github.com/sorinirimies/pi-tokenburn/commit/748daed33602631f2695b97c46b6e0416b79cf11))
+- Cancel superseded runs (concurrency group) ([`f5dac79`](https://github.com/sorinirimies/pi-tokenburn/commit/f5dac79df0c1659dda1a74c3af04efef5f81c95a))
+
+### 🧹 Chores
+
+- Nightly dev-tooling lockfile update 2026-12-04 (not released) ([`ef071b3`](https://github.com/sorinirimies/pi-tokenburn/commit/ef071b38b7e4422ba993fc7f75d8566990e6dd12))
+- Sync ([`f913814`](https://github.com/sorinirimies/pi-tokenburn/commit/f913814e76f04cf0361ede1adb5fd481a94ccf22))
 ## [0.8.6](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.6) — 2026-12-03
 
 
