@@ -154,6 +154,7 @@ Weeks start on Monday, in local time.
   "showWidget": false,
   "statusWindow": "today",
   "showRate": true,
+  "rateUnit": "hour",
   "showHit": true,
   "showSaved": true,
   "warnPct": 80,
@@ -171,6 +172,7 @@ Weeks start on Monday, in local time.
 - `showStatus` / `showWidget` (defaults `true` / `false`): the bottom status line and the panel below the editor.
 - `statusWindow` (default `today`): the status-line period, one of `hour`, `today`, `week`, `month`, `year`, `total`.
 - `showRate` / `showHit` / `showSaved` (default `true`): the burn rate, cache hit ratio and estimated savings in the status line.
+- `rateUnit` (default `hour`): the status-line burn rate in tokens per `hour` (`735.5k/h`) or per `second` (`204/s`), averaged over the status window.
 - `warnPct` (default `80`): notify once at this budget percentage and once when exceeded; `0` turns it off.
 - `filter`: only count usage whose `provider`, `model` or `project` contains the value (case-insensitive); set by the `filter` command.
 - `prices` / `priceMode` (default `fill`): price table in $ per million tokens, used where the log has no cost (`fill`) or always (`override`); set by the `price` command.
