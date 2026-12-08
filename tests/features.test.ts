@@ -350,6 +350,13 @@ describe("tokenburn features", () => {
 			expect(statusExtras(rep(), cfg({ statusWindow: "hour", showRate: false, showHit: false, showSaved: false }), n)).toEqual([]);
 		});
 
+		it("shows the rate per second when rateUnit is second", () => {
+			expect(statusExtras(rep({ hour: stat({ tokens: 735_500 }) }), cfg({ statusWindow: "hour" }), n)[0]).toBe("735.5k/h");
+			expect(statusExtras(rep({ hour: stat({ tokens: 735_500 }) }), cfg({ statusWindow: "hour", rateUnit: "second" }), n)[0]).toBe("204/s");
+			expect(statusExtras(rep(), cfg({ statusWindow: "hour", rateUnit: "second" }), n)[0]).toBe("0/s"); // 100 tokens/h
+			expect(statusExtras(rep({ hour: stat({ tokens: 9000 }) }), cfg({ statusWindow: "hour", rateUnit: "second" }), n)[0]).toBe("2.5/s");
+		});
+
 		it("omits what is meaningless (no tokens, no prompt, no savings)", () => {
 			const empty = stat({ tokens: 0, input: 0, cacheRead: 0, cacheBase: 0, cacheActual: 0 });
 			expect(statusExtras(rep({ hour: empty }), cfg({ statusWindow: "hour" }), n)).toEqual([]);
@@ -589,13 +596,13 @@ describe("tokenburn features", () => {
 			expect(saved.prices).toEqual({});
 		});
 
-		it("loads filter, prices, priceMode, warnPct and showRate from the config file", async () => {
-			writeFileSync(join(agent, "tokenburn.json"), JSON.stringify({ filter: { model: "x" }, prices: { m: { input: 1, output: 2 } }, priceMode: "override", warnPct: 50, showRate: false, showHit: false, showSaved: false }));
+		it("loads filter, prices, priceMode, warnPct, showRate and rateUnit from the config file", async () => {
+			writeFileSync(join(agent, "tokenburn.json"), JSON.stringify({ filter: { model: "x" }, prices: { m: { input: 1, output: 2 } }, priceMode: "override", warnPct: 50, showRate: false, rateUnit: "second", showHit: false, showSaved: false }));
 			await handlers.session_start({}, ctx()); await startupRefresh();
 			expect(status).toContain("model=x");
 			await run("filter clear");
 			const saved = JSON.parse(readFileSync(join(agent, "tokenburn.json"), "utf8"));
-			expect(saved).toMatchObject({ priceMode: "override", warnPct: 50, showRate: false, showHit: false, showSaved: false, prices: { m: { input: 1, output: 2, cacheRead: 1, cacheWrite: 1 } } });
+			expect(saved).toMatchObject({ priceMode: "override", warnPct: 50, showRate: false, rateUnit: "second", showHit: false, showSaved: false, prices: { m: { input: 1, output: 2, cacheRead: 1, cacheWrite: 1 } } });
 		});
 	});
 });

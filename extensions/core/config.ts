@@ -5,6 +5,9 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { sanitizeFilter, sanitizePrices, type PriceMode, type PriceTable, type UsageFilter } from "./select.ts";
 import { STATUS_WINDOWS, type PeriodStats, type Window } from "./types.ts";
 
+export const RATE_UNITS = ["hour", "second"] as const;
+export type RateUnit = (typeof RATE_UNITS)[number];
+
 export interface TokenBurnConfig {
 	/** Master switch. When false nothing runs in the background and the status line / panel are cleared. */
 	enabled: boolean;
@@ -21,6 +24,8 @@ export interface TokenBurnConfig {
 	statusWindow: Window;
 	/** Show the burn rate (tokens/hour averaged over the status window) in the status line. */
 	showRate: boolean;
+	/** Unit of the status-line burn rate: tokens per `hour` (`/h`) or per `second` (`/s`). */
+	rateUnit: RateUnit;
 	/** Show the cache hit ratio of the status window in the status line. */
 	showHit: boolean;
 	/** Show the estimated savings (prompt cache, pi-context-diet, pi-squeeze) of the status window in the status line. */
@@ -53,6 +58,7 @@ export const DEFAULT_CONFIG: TokenBurnConfig = {
 	showWidget: false,
 	statusWindow: "today",
 	showRate: true,
+	rateUnit: "hour",
 	showHit: true,
 	showSaved: true,
 	warnPct: 80,
@@ -96,6 +102,7 @@ export async function loadConfig(): Promise<TokenBurnConfig> {
 				? parsed.statusWindow
 				: DEFAULT_CONFIG.statusWindow,
 			showRate: typeof parsed.showRate === "boolean" ? parsed.showRate : DEFAULT_CONFIG.showRate,
+			rateUnit: (RATE_UNITS as readonly string[]).includes(parsed.rateUnit) ? parsed.rateUnit : DEFAULT_CONFIG.rateUnit,
 			showHit: typeof parsed.showHit === "boolean" ? parsed.showHit : DEFAULT_CONFIG.showHit,
 			showSaved: typeof parsed.showSaved === "boolean" ? parsed.showSaved : DEFAULT_CONFIG.showSaved,
 			warnPct: sanitizeWarnPct(parsed.warnPct),

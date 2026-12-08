@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "bun:test";
 import { mkdtempSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { collectUsage, clearCache, formatNum, formatCost, budgetsFor, isOverBudget, loadConfig } from "../extensions/tokenburn.ts";
+import { collectUsage, clearCache, formatNum, formatRate, formatCost, budgetsFor, isOverBudget, loadConfig } from "../extensions/tokenburn.ts";
 
 describe("pi-tokenburn", () => {
 	let testDir: string;
@@ -21,6 +21,11 @@ describe("pi-tokenburn", () => {
 		expect(formatNum(1500)).toBe("1.5k");
 		expect(formatNum(2_500_000)).toBe("2.50M");
 		expect(formatNum(3_400_000_000)).toBe("3.40B");
+		expect(formatRate(204.30555)).toBe("204");
+		expect(formatRate(171.42857142857142)).toBe("171");
+		expect(formatRate(2.4444)).toBe("2.4");
+		expect(formatRate(0)).toBe("0");
+		expect(formatRate(735_500)).toBe("735.5k");
 	});
 
 	it("formats costs properly", () => {
@@ -163,9 +168,11 @@ describe("pi-tokenburn", () => {
 		process.env.PI_CODING_AGENT_DIR = testDir;
 		try {
 			expect((await loadConfig()).statusWindow).toBe("today");
-			writeFileSync(join(testDir, "tokenburn.json"), JSON.stringify({ statusWindow: "bogus", includeCache: false }));
+			expect((await loadConfig()).rateUnit).toBe("hour");
+			writeFileSync(join(testDir, "tokenburn.json"), JSON.stringify({ statusWindow: "bogus", rateUnit: "minute", includeCache: false }));
 			const cfg = await loadConfig();
 			expect(cfg.statusWindow).toBe("today");
+			expect(cfg.rateUnit).toBe("hour");
 			expect(cfg.includeCache).toBe(false);
 		} finally {
 			if (prev === undefined) delete process.env.PI_CODING_AGENT_DIR;
