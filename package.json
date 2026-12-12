@@ -3,7 +3,7 @@
   "version": "0.8.9",
   "description": "Pi extension for live token usage monitoring and budget tracking (hour / day / week / month / year / all). 0 prompt tokens.",
   "keywords": ["pi-package", "pi-extension", "tokenburn", "tokens", "analytics", "budget", "stats"],
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "author": "sorinirimies",
   "repository": {
     "type": "git",
