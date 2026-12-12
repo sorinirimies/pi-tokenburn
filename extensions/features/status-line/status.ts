@@ -23,11 +23,17 @@ export function windowRate(stat: PeriodStats, w: Window, firstTs: number | undef
 /** Estimated dollars saved in a window: cache reads, plus what pi-context-diet, pi-squeeze and pi-junior kept out. */
 export const statSavings = (s: PeriodStats): number => Math.max(0, s.cacheBase - s.cacheActual) + s.dietUsd + s.squeezeUsd + s.juniorUsd;
 
+/** Tokens/second: whole numbers from 10 up, two decimals below. */
+const perSecond = (v: number): string => (v >= 10 ? formatNum(Math.round(v)) : String(Number(v.toFixed(2))));
+
 /** Status-line extras for the window, in order: burn rate, cache hit ratio, cache savings (each only when enabled and meaningful). */
 export function statusExtras(report: TokenBurnReport, cfg: TokenBurnConfig, now: number): string[] {
 	const stat = report[cfg.statusWindow];
 	const out: string[] = [];
-	if (cfg.showRate && stat.tokens > 0) out.push(`${formatNum(windowRate(stat, cfg.statusWindow, report.firstTs, now).tokensPerHour)}/h`);
+	if (cfg.showRate && stat.tokens > 0) {
+		const perHour = windowRate(stat, cfg.statusWindow, report.firstTs, now).tokensPerHour;
+		out.push(cfg.rateUnit === "second" ? `${perSecond(perHour / 3600)}/s` : `${formatNum(perHour)}/h`);
+	}
 	if (cfg.showHit && stat.input + stat.cacheRead + stat.cacheWrite > 0) out.push(`${Math.round(cacheHitRatio(stat) * 100)}% hit`);
 	if (cfg.showSaved && statSavings(stat) >= 0.005) out.push(`~${formatCost(statSavings(stat))} saved`);
 	return out;

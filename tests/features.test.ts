@@ -344,6 +344,7 @@ describe("tokenburn features", () => {
 			expect(statSavings(stat())).toBeCloseTo(0.4, 9);
 			expect(statusExtras(rep(), cfg({ statusWindow: "hour" }), n)).toEqual(["100/h", "90% hit", "~$0.40 saved"]);
 			expect(statusExtras(rep(), cfg({ statusWindow: "week" }), n)[0]).toBe("200/h"); // 4800 tokens over the 24h since the first turn
+			expect(statusExtras(rep(), cfg({ statusWindow: "hour", rateUnit: "second" }), n)[0]).toBe("0.03/s");
 			expect(statusExtras(rep(), cfg({ statusWindow: "hour", showRate: false }), n)).toEqual(["90% hit", "~$0.40 saved"]);
 			expect(statusExtras(rep(), cfg({ statusWindow: "hour", showHit: false }), n)).toEqual(["100/h", "~$0.40 saved"]);
 			expect(statusExtras(rep(), cfg({ statusWindow: "hour", showSaved: false }), n)).toEqual(["100/h", "90% hit"]);
