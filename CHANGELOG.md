@@ -3,6 +3,31 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.8.10](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.10) — 2026-12-22
+
+
+### 🐛 Fixes
+
+- **ci:** Override vulnerable semver dependency ([`2e64d8b`](https://github.com/sorinirimies/pi-tokenburn/commit/2e64d8bc6d0bd1b833d04c180422161e034083de))
+
+### 🔧 Build & CI
+
+- **deps:** Bump taiki-e/install-action from 2.90.17 to 2.90.19 (#20) ([`f72248e`](https://github.com/sorinirimies/pi-tokenburn/commit/f72248e02086cf6bcb2cf13ee665c3c069f6b29a))
+- **deps:** Bump Gitea workflow actions ([`70a2983`](https://github.com/sorinirimies/pi-tokenburn/commit/70a29838b960149255d23fc65576af60a8fea1fa))
+- **deps:** Bump taiki-e/install-action from 2.90.19 to 2.91.3 (#21) ([`293ddc5`](https://github.com/sorinirimies/pi-tokenburn/commit/293ddc52abcaa1ce60b9635a6969221941c1f514))
+- **deps:** Bump Gitea workflow actions ([`4f9ed8b`](https://github.com/sorinirimies/pi-tokenburn/commit/4f9ed8b78cdaa0895921c7ed5aa352d1ed42f15b))
+- **deps:** Bump actions/setup-node from 7.1.0 to 7.2.0 (#17) ([`679043e`](https://github.com/sorinirimies/pi-tokenburn/commit/679043ec324aaff378efeb9e55890184da165af4))
+
+### 🧹 Chores
+
+- **license:** Dual license under MIT OR Apache-2.0 ([`093f6ca`](https://github.com/sorinirimies/pi-tokenburn/commit/093f6ca1279fe0827e1538c4f34921f1d2b45a10))
+- Nightly dev-tooling lockfile update 2026-12-15 (not released) ([`e05e676`](https://github.com/sorinirimies/pi-tokenburn/commit/e05e676db0d74e91865dd5f305aa0c1d9d94c1a7))
+- Nightly dev-tooling lockfile update 2026-12-16 (not released) ([`8272f26`](https://github.com/sorinirimies/pi-tokenburn/commit/8272f26cac666f541666b56fcb407823d264c17d))
+- Nightly dev-tooling lockfile update 2026-12-17 (not released) ([`15b471a`](https://github.com/sorinirimies/pi-tokenburn/commit/15b471a628a88e728b6eb9f20ce725226ae83e23))
+- Nightly dev-tooling lockfile update 2026-12-18 (not released) ([`e50ade0`](https://github.com/sorinirimies/pi-tokenburn/commit/e50ade02b095e7a963184ccd083d285d28ccefa4))
+- Nightly dev-tooling lockfile update 2026-12-19 (not released) ([`b77b649`](https://github.com/sorinirimies/pi-tokenburn/commit/b77b64986398a54baf0f3e3bcad01dc14ab4a75f))
+- Nightly dev-tooling lockfile update 2026-12-21 (not released) ([`b23b6c1`](https://github.com/sorinirimies/pi-tokenburn/commit/b23b6c163a174c26b5b8a41d62c4922409db03fd))
+- Nightly dev-tooling lockfile update 2026-12-22 (not released) ([`1d028e6`](https://github.com/sorinirimies/pi-tokenburn/commit/1d028e6dc4bed013f42f061023c9b8c09d69b266))
 ## [0.8.9](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.9) — 2026-12-12
 
 
