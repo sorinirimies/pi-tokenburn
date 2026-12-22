@@ -3,6 +3,26 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.8.9](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.9) — 2026-12-12
+
+
+### ✨ Features
+
+- **status-line:** Configurable burn rate unit (rateUnit: hour|second) ([`fdc68b0`](https://github.com/sorinirimies/pi-tokenburn/commit/fdc68b08a7ca305c829202903b0caa4fb73318bc))
+
+### 🔧 Build & CI
+
+- Run macOS nightly in macos.yml, not on every push ([`3f9d314`](https://github.com/sorinirimies/pi-tokenburn/commit/3f9d31445b3cec2199aafe929e03f35988584d5f))
+- Mirror the default branch and tags to Codeberg ([`d923c2e`](https://github.com/sorinirimies/pi-tokenburn/commit/d923c2e69bd660c916ff4147acf8b40e5e706035))
+- Skip the Git LFS pre-push check when mirroring to Codeberg ([`658fa65`](https://github.com/sorinirimies/pi-tokenburn/commit/658fa650095e201e87d76a942fbd5f00ef000419))
+- **deps:** Bump Gitea workflow actions ([`071c520`](https://github.com/sorinirimies/pi-tokenburn/commit/071c520b69303c4a952ba78acbb154fbcf018ca5))
+- Move Codeberg mirror push into a tested nu script ([`3ed4443`](https://github.com/sorinirimies/pi-tokenburn/commit/3ed44431f6395d69f3fe1e390fb791c593865432))
+- **deps:** Bump taiki-e/install-action from 2.90.11 to 2.90.17 (#16) ([`c973a2a`](https://github.com/sorinirimies/pi-tokenburn/commit/c973a2a5b0f707110e23f9ba8ecf8eee7a620e89))
+
+### 🧹 Chores
+
+- Nightly dev-tooling lockfile update 2026-12-05 (not released) ([`7c5e56f`](https://github.com/sorinirimies/pi-tokenburn/commit/7c5e56f6aa9b47c9ab5a85730fec26e6c95f4ed6))
+- Nightly dev-tooling lockfile update 2026-12-12 (not released) ([`081e03c`](https://github.com/sorinirimies/pi-tokenburn/commit/081e03c8591a0a643c2dc0b0a2bc73af743e35c5))
 ## [0.8.8](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.8) — 2026-12-04
 
 

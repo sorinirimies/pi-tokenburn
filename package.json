@@ -1,9 +1,9 @@
 {
   "name": "pi-tokenburn",
-  "version": "0.8.8",
+  "version": "0.8.9",
   "description": "Pi extension for live token usage monitoring and budget tracking (hour / day / week / month / year / all). 0 prompt tokens.",
   "keywords": ["pi-package", "pi-extension", "tokenburn", "tokens", "analytics", "budget", "stats"],
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "author": "sorinirimies",
   "repository": {
     "type": "git",
@@ -22,14 +22,15 @@
     "check": "nu scripts/ci/quality_gate.nu"
   },
   "overrides": {
+    "semver": "7.8.6",
     "undici": "8.14.0",
     "minimatch": "11.0.10",
     "cross-spawn": "7.1.2",
     "@stablelib/ed25519": "2.1.1"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.8.0",
-    "@types/bun": "^1.4.5",
-    "typescript": "^7.0.2"
+    "@earendil-works/pi-coding-agent": "^1.11.0",
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
   }
 }

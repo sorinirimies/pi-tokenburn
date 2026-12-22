@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/pi-tokenburn.svg)](https://www.npmjs.com/package/pi-tokenburn)
 [![npm downloads](https://img.shields.io/npm/dm/pi-tokenburn.svg)](https://www.npmjs.com/package/pi-tokenburn)
 [![CI](https://github.com/sorinirimies/pi-tokenburn/actions/workflows/ci.yml/badge.svg)](https://github.com/sorinirimies/pi-tokenburn/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
 [![Audit](https://github.com/sorinirimies/pi-tokenburn/actions/workflows/security.yml/badge.svg)](https://github.com/sorinirimies/pi-tokenburn/actions/workflows/security.yml)
 [![Fuzz](https://github.com/sorinirimies/pi-tokenburn/actions/workflows/fuzz.yml/badge.svg)](https://github.com/sorinirimies/pi-tokenburn/actions/workflows/fuzz.yml)
 
@@ -154,6 +154,7 @@ Weeks start on Monday, in local time.
   "showWidget": false,
   "statusWindow": "today",
   "showRate": true,
+  "rateUnit": "hour",
   "showHit": true,
   "showSaved": true,
   "warnPct": 80,
@@ -171,6 +172,7 @@ Weeks start on Monday, in local time.
 - `showStatus` / `showWidget` (defaults `true` / `false`): the bottom status line and the panel below the editor.
 - `statusWindow` (default `today`): the status-line period, one of `hour`, `today`, `week`, `month`, `year`, `total`.
 - `showRate` / `showHit` / `showSaved` (default `true`): the burn rate, cache hit ratio and estimated savings in the status line.
+- `rateUnit` (default `hour`): burn rate unit, `hour` (`735.5k/h`) or `second` (`204/s`).
 - `warnPct` (default `80`): notify once at this budget percentage and once when exceeded; `0` turns it off.
 - `filter`: only count usage whose `provider`, `model` or `project` contains the value (case-insensitive); set by the `filter` command.
 - `prices` / `priceMode` (default `fill`): price table in $ per million tokens, used where the log has no cost (`fill`) or always (`override`); set by the `price` command.
@@ -286,4 +288,6 @@ pi install npm:pi-tokenburn
 pi install npm:pi-context-diet
 ```
 
-MIT
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT license](LICENSE) at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this work, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
