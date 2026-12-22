@@ -22,6 +22,7 @@
     "check": "nu scripts/ci/quality_gate.nu"
   },
   "overrides": {
+    "semver": "7.8.6",
     "undici": "8.14.0",
     "minimatch": "11.0.10",
     "cross-spawn": "7.1.2",
