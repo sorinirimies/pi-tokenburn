@@ -3,6 +3,16 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.8.11](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.11) — 2026-12-23
+
+
+### 🐛 Fixes
+
+- **ci:** Reject stale dependency update artifacts ([`b8b6134`](https://github.com/sorinirimies/pi-tokenburn/commit/b8b6134ad874f69e66306c0580fd05e607d84c6b))
+
+### 🧹 Chores
+
+- Nightly dev-tooling lockfile update 2026-12-23 (not released) ([`3b8926f`](https://github.com/sorinirimies/pi-tokenburn/commit/3b8926f9186c9458b46af91f1dd369ac76668a26))
 ## [0.8.10](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.10) — 2026-12-22
 
 
