@@ -3,6 +3,27 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.8.12](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.12) — 2027-01-02
+
+
+### 🐛 Fixes
+
+- **deps:** Override minimatch to patched 11.0.33 (security exception) ([`9d7e73f`](https://github.com/sorinirimies/pi-tokenburn/commit/9d7e73f66e4b57cb2832b43c5a6f727d7dfdd7b0))
+
+### 🔧 Build & CI
+
+- **deps:** Bump taiki-e/install-action from 2.91.3 to 2.91.8 (#22) ([`dcbbf0d`](https://github.com/sorinirimies/pi-tokenburn/commit/dcbbf0d5585f0ec37328e4c075aa0f7174556d70))
+- **deps:** Bump Gitea workflow actions ([`dbb4aaa`](https://github.com/sorinirimies/pi-tokenburn/commit/dbb4aaa18fbdf8ca76a64fc9a7984bc9cab6de5f))
+
+### 🧹 Chores
+
+- Nightly dev-tooling lockfile update 2026-12-24 (not released) ([`84dee45`](https://github.com/sorinirimies/pi-tokenburn/commit/84dee454de48b7c23ce5b3fd45e8bc61af46a192))
+- Nightly dev-tooling lockfile update 2026-12-25 (not released) ([`185a5f8`](https://github.com/sorinirimies/pi-tokenburn/commit/185a5f81842a54052a5868f64aec887421b7e2dd))
+- Nightly dev-tooling lockfile update 2026-12-26 (not released) ([`1915c86`](https://github.com/sorinirimies/pi-tokenburn/commit/1915c86e3bb9310cbd23e2bb03e7caecc4634ca4))
+- Nightly dev-tooling lockfile update 2026-12-29 (not released) ([`d6e5b6d`](https://github.com/sorinirimies/pi-tokenburn/commit/d6e5b6d3d1e2d34e7197acdf759b1a6d76ef7aeb))
+- Nightly dev-tooling lockfile update 2026-12-30 (not released) ([`47ae90e`](https://github.com/sorinirimies/pi-tokenburn/commit/47ae90e035080e16ff1ce4e5e69ce22292f27dc4))
+- Nightly dev-tooling lockfile update 2026-12-31 (not released) ([`a60dd73`](https://github.com/sorinirimies/pi-tokenburn/commit/a60dd732e0be5c02c0951d881b473027cef57cc6))
+- Nightly dev-tooling lockfile update 2027-01-01 (not released) ([`906977e`](https://github.com/sorinirimies/pi-tokenburn/commit/906977e07ee7f708148d76a968125b9dae111420))
 ## [0.8.11](https://github.com/sorinirimies/pi-tokenburn/releases/tag/v0.8.11) — 2026-12-23
 
 
